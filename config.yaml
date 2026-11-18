@@ -1,0 +1,365 @@
+# ---------------------------------------------------------------------------
+# Job digest configuration. Edit this file; you should not need to touch code.
+# Terms are matched case-insensitively from the START of a word:
+#   "ux design" matches "UX Designer" but not "lux design".
+#   Add "$" at the end to force a whole-word match ("cursor$").
+# Job titles are normalised first, so "UI/UX Designer" becomes "ui ux designer".
+# ---------------------------------------------------------------------------
+
+profile:
+  name: "Pratham Survase"
+  years_experience: "3+"
+  portfolio_url: "https://prathameshsurvase.github.io/Pratham-Portfolio/"
+  headline: "UI/UX and product designer who also builds working prototypes with AI tools"
+  # Used for match scoring and for the cover-note draft. Add or remove freely.
+  skills:
+    - Figma
+    - wireframing
+    - wireframes
+    - prototyping
+    - prototype
+    - design system
+    - user research
+    - usability
+    - responsive
+    - accessibility
+    - Webflow
+    - Framer
+    - React
+    - Next.js
+    - HTML
+    - CSS
+    - JavaScript
+    - Claude Code
+    - Cursor
+    - Lovable
+  # Short factual lines for cover notes. Taken from your resume: check and edit.
+  highlights:
+    - "I designed end-to-end UI/UX for 8+ client websites across real estate, logistics, manufacturing, automotive and ed-tech."
+    - "I use AI-assisted design-to-code workflows (Figma, Claude, Antigravity) to speed up prototyping and developer handoff."
+    - "I took part in an e-commerce redesign that contributed to a 25% increase in conversion rates."
+
+filters:
+  # Roles. A job must match one of these tiers by TITLE.
+  tier_a:   # best fit
+    - ui ux
+    - ux ui
+    - ux design
+    - ui design
+    - product design
+    - interaction design
+    - visual design
+    - experience design
+  tier_b:   # related
+    - ux research
+    - user research
+    - ux writ
+    - content design
+    - ux content
+    - design system
+    - webflow
+    - framer
+    - web design
+    - website design
+    - creative design
+  tier_c:   # stretch (design + building with AI)
+    - design engineer
+    - ux engineer
+    - creative technolog
+    - ai prototyp
+    - ai product design
+    - ai builder
+    - product builder
+    - founding designer
+    - founding product design
+    - founding ux
+    - vibe cod
+  # "Design Engineer" often means mechanical/civil/electrical. These roles are
+  # only kept when the text also shows UI/web cues and no hardware cues.
+  needs_ui_cues:
+    - design engineer
+    - ux engineer
+  ui_cues:
+    - figma
+    - react
+    - css
+    - front end
+    - frontend
+    - ui$
+    - ux$
+    - web
+    - javascript
+    - typescript
+    - design system
+    - prototype
+  hardware_cues:
+    - mechanical
+    - civil
+    - electrical
+    - autocad
+    - solidworks
+    - cad$
+    - piping
+    - hvac
+    - vlsi
+    - asic
+    - pcb
+    - structural
+    - sheet metal
+  # Titles that count as a clear core match (used for the score and for the
+  # exception below).
+  core_terms:
+    - ui ux
+    - ux ui
+    - ux design
+    - ui design
+    - product design
+    - interaction design
+  # Always dropped, even for core titles.
+  exclude_hard:
+    - interior
+    - industrial
+    - fashion
+    - jewel
+    - textile
+    - packaging
+    - landscape
+    - kitchen
+    - furniture
+    - exhibition
+    - hardware
+    - embedded
+    - pcb
+    - vlsi
+    - asic
+    - mechanical
+    - civil
+    - electrical
+    - structural
+    - hvac
+    - instructional
+    - architectural
+    - trainer
+    - teacher
+    - instructor
+    - mentor
+    - faculty
+    - lecturer
+    - tutor
+  # Dropped unless the title ALSO has a core term ("Brand & Product Designer"
+  # stays, "Brand Designer" goes).
+  exclude_soft:
+    - graphic
+    - brand
+    - print
+    - motion
+    - video
+    - animat
+    - 3d
+    - game
+  # Not mid-level.
+  junior_terms:
+    - intern$
+    - internship
+    - trainee
+    - apprentice
+    - junior
+    - jr$
+    - fresher
+    - entry level
+    - graduate
+  too_senior_terms:
+    - director
+    - head of
+    - vp$
+    - vice president
+    - principal
+    - chief
+  senior_terms:        # allowed only when the years required fit (see "years")
+    - senior
+    - sr$
+    - lead$
+  years:
+    drop_if_min_above: 5     # "8+ years" -> dropped
+    drop_if_max_below: 3     # "0-2 years" -> dropped
+  senior_without_years: drop   # "drop" or "flag" when a Senior/Lead title gives no years
+  # Flags only (job is kept but marked "Check")
+  check_terms:
+    - visual design
+    - creative design
+    - associate
+  # Phrases that mark a job as an "AI Builder" role
+  ai_builder_phrases:
+    - vibe cod
+    - ai prototyp
+    - lovable
+    - claude code
+    - cursor$
+    - figma make
+    - bolt.new
+    - replit
+    - base44
+    - v0$
+    - ai native
+    - ai-native
+    - ai assisted design
+    - ai-assisted design
+  # Job-type tags shown on each card
+  type_tags:
+    contract: ["contract"]
+    freelance: ["freelance", "gig"]
+    part-time: ["part time", "part-time"]
+    temp: ["temporary"]
+  agency_company_terms:
+    - staffing
+    - recruit
+    - consulting
+    - consultancy
+    - manpower
+    - placement
+    - talent
+
+regions:
+  # A job located anywhere matching these goes into the India section.
+  india_terms:
+    - india
+    - vadodara
+    - baroda
+    - ahmedabad
+    - gandhinagar
+    - surat
+    - rajkot
+    - mumbai
+    - navi mumbai
+    - thane
+    - pune
+    - bengaluru
+    - bangalore
+    - hyderabad
+    - chennai
+    - kolkata
+    - delhi
+    - noida
+    - gurgaon
+    - gurugram
+    - indore
+    - jaipur
+    - chandigarh
+    - kochi
+    - coimbatore
+    - nagpur
+    - nashik
+    - gujarat
+    - maharashtra
+    - karnataka
+  remote_terms:
+    - remote
+    - anywhere
+    - work from home
+    - wfh
+    - worldwide
+  # Remote jobs whose location text has none of these get a "Check region" flag.
+  remote_friendly_terms:
+    - worldwide
+    - anywhere
+    - global
+    - india
+    - asia
+    - apac
+    - emea
+    - international
+
+digest:
+  max_per_section: 15       # extra matches stay unseen and can appear tomorrow
+  ai_builder_max: 8
+  cover_notes_max: 5        # cover-note drafts for the top matches
+  followup_days: 7          # "applied" rows come back after this many days
+  include_answer_bank: true
+  timezone: "Asia/Kolkata"
+  subject_prefix: "Job digest"
+
+sources:
+  adzuna:                    # needs ADZUNA_APP_ID and ADZUNA_APP_KEY
+    enabled: true
+    max_days_old: 3
+    results_per_page: 50
+    pause_seconds: 1.5
+    searches:                # country code -> search phrases
+      in:
+        - ui ux designer
+        - ux designer
+        - product designer
+        - ui designer
+        - ux researcher
+        - ux writer
+        - design systems designer
+        - webflow designer
+        - ai prototyper
+        - vibe coding
+      gb: [ui ux designer, product designer, ux designer]
+      de: [ui ux designer, product designer]
+      ca: [ui ux designer, product designer]
+      au: [ui ux designer, product designer]
+      us: [ui ux designer, product designer]
+  remotive:                  # no key needed; keep to 2 requests a day or fewer
+    enabled: true
+    categories: [design]
+  weworkremotely:           # RSS feed, no key needed (verify the URL still works)
+    enabled: true
+    feeds:
+      - https://weworkremotely.com/categories/remote-design-jobs.rss
+  company_boards:            # public job APIs of Greenhouse / Lever / Ashby
+    enabled: true
+    # Find the slug in a company's careers link:
+    #   boards.greenhouse.io/<slug>   -> ats: greenhouse
+    #   jobs.lever.co/<slug>          -> ats: lever
+    #   jobs.ashbyhq.com/<slug>       -> ats: ashby
+    companies: []
+    # Example:
+    # - {name: "Example Co", ats: greenhouse, slug: "exampleco"}
+  gmail_alerts:              # needs GMAIL_ADDRESS and GMAIL_APP_PASSWORD
+    enabled: true
+    label: "JobAlerts"       # the Gmail label your alert emails are filed under
+    lookback_days: 3
+    default_region: "India"  # used when an alert email shows no location
+    platforms:               # sender/link domain -> display name
+      linkedin.com: LinkedIn
+      indeed.com: Indeed
+      naukri.com: Naukri
+      foundit.in: Foundit
+      glassdoor.com: Glassdoor
+      shine.com: Shine
+      instahyre.com: Instahyre
+      cutshort.io: Cutshort
+      wellfound.com: Wellfound
+      hirist.tech: Hirist
+
+# One-click search links shown in every email. {q} = search text,
+# {loc} = location, {slug} = search text with dashes, {loc_slug} likewise.
+# Test each link once in your browser; edit or delete any that do not work.
+search_links:
+  queries:
+    - UI UX designer
+    - Product designer
+    - UX researcher
+    - AI prototyper
+  primary_location: India
+  cities: [Vadodara, Ahmedabad, Mumbai, Pune, Bengaluru]
+  platforms:
+    LinkedIn:
+      url: "https://www.linkedin.com/jobs/search/?keywords={q}&location={loc}&f_TPR=r86400&f_E=3%2C4&sortBy=DD"
+    Indeed:
+      url: "https://in.indeed.com/jobs?q={q}&l={loc}&fromage=1&sort=date"
+    Naukri:
+      url: "https://www.naukri.com/{slug}-jobs-in-{loc_slug}"
+      india_url: "https://www.naukri.com/{slug}-jobs"
+    Foundit:
+      url: "https://www.foundit.in/srp/results?query={q}&locations={loc}"
+    "Google Jobs":
+      url: "https://www.google.com/search?q={q}+jobs+in+{loc}&ibp=htl;jobs"
+    Dribbble:
+      url: "https://dribbble.com/jobs?keyword={q}"
+      no_location: true
+    Behance:
+      url: "https://www.behance.net/joblist?search={q}"
+      no_location: true

@@ -1,0 +1,12 @@
+Hi {company_line},
+
+I'm {name}, a UI/UX and product designer with {years} years of experience, and I'd like to be considered for the {title} role{at_company}.
+
+{highlight}
+
+{skills_line}{ai_line}
+
+My portfolio: {portfolio}
+
+Thank you for your time,
+{name}

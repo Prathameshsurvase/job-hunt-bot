@@ -1,0 +1,61 @@
+name: Daily job digest
+
+on:
+  schedule:
+    - cron: "30 2 * * *"      # 02:30 UTC = 08:00 IST (GitHub may start it a few minutes late)
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run (build the digest, do not email, do not save state)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write              # lets the job commit state/seen.json and state/tracker.csv
+
+concurrency:
+  group: job-digest
+  cancel-in-progress: false
+
+jobs:
+  digest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Build and send the digest
+        run: python main.py ${{ inputs.dry_run && '--dry-run' || '' }}
+        env:
+          ADZUNA_APP_ID: ${{ secrets.ADZUNA_APP_ID }}
+          ADZUNA_APP_KEY: ${{ secrets.ADZUNA_APP_KEY }}
+          GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          DIGEST_TO: ${{ secrets.DIGEST_TO }}     # optional; defaults to GMAIL_ADDRESS
+
+      - name: Save state (seen jobs and tracker)
+        if: ${{ always() && !inputs.dry_run }}
+        run: |
+          git config user.name  "job-digest-bot"
+          git config user.email "job-digest-bot@users.noreply.github.com"
+          git add state/
+          if ! git diff --staged --quiet; then
+            git commit -m "Update job digest state $(date -u +%F)"
+            git pull --rebase
+            git push
+          fi
+
+      - name: Upload dry-run preview
+        if: ${{ inputs.dry_run }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: digest-preview
+          path: out/
