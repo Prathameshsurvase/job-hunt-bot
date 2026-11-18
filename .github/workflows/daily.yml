@@ -2,7 +2,7 @@ name: Daily job digest
 
 on:
   schedule:
-    - cron: "30 2 * * *"      # 02:30 UTC = 08:00 IST (GitHub may start it a few minutes late)
+    - cron: "30 4 * * *"      # 04:30 UTC = 10:00 AM IST (GitHub may start it a few minutes late)
   workflow_dispatch:
     inputs:
       dry_run:
